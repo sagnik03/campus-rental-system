@@ -87,7 +87,7 @@ export const confirmPayment = async (paymentId, actingUser) => {
   await payment.save();
 
   booking.status = 'confirmed';
-  await booking.save();
+  
 
   return payment;
 };
