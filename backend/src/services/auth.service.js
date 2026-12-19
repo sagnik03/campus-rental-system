@@ -45,10 +45,10 @@ export const login = async ({ email, password }) => {
     throw new ApiError(401, 'Invalid email or password');
   }
 
-  const isPasswordValid = await bcrypt.compare(
-  password.toUpperCase(),
+const isPasswordValid = await bcrypt.compare(
+  password,
   user.password
- );
+);
 
   if (!isPasswordValid) {
     throw new ApiError(401, 'Invalid email or password');
