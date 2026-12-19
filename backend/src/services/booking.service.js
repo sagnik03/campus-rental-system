@@ -19,7 +19,7 @@ const ensureValidDate = (date, fieldName) => {
 };
 
 const calculateNumberOfDays = (startDate, endDate) => {
-  return Math.ceil((endDate - startDate) / MILLISECONDS_IN_A_DAY) + 1;
+  return Math.ceil((endDate - startDate) / MILLISECONDS_IN_A_DAY);
 };
 
 export const createBooking = async ({ item, startDate, endDate }, userId) => {
