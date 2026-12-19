@@ -37,7 +37,7 @@ export const signup = async ({ name, email, password }) => {
 };
 
 export const login = async ({ email, password }) => {
-  const normalizedEmail = email.toLowerCase();
+  const normalizedEmail = email.toUpperCase();
 
   const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
