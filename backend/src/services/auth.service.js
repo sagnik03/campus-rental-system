@@ -37,7 +37,7 @@ export const signup = async ({ name, email, password }) => {
 };
 
 export const login = async ({ email, password }) => {
-  const normalizedEmail = email.toUpperCase();
+  const normalizedEmail = email.toLowerCase();
 
   const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
@@ -45,7 +45,10 @@ export const login = async ({ email, password }) => {
     throw new ApiError(401, 'Invalid email or password');
   }
 
-  const isPasswordValid = await bcrypt.compare(password, user.password);
+  const isPasswordValid = await bcrypt.compare(
+  password.toUpperCase(),
+  user.password
+ );
 
   if (!isPasswordValid) {
     throw new ApiError(401, 'Invalid email or password');
