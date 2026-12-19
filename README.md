@@ -4,14 +4,6 @@ A full-stack **Campus Item Rental Platform** where users can list items, book re
 
 ---
 
-## 🌐 Live Demo
-
-*(Add after deployment)*
-Frontend: https://your-frontend-url
-Backend: https://your-backend-url
-
----
-
 ## 📌 Features
 
 ### 👤 Authentication
