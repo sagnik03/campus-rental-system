@@ -46,7 +46,7 @@ export const createBooking = async ({ item, startDate, endDate }, userId) => {
 
   const overlappingBooking = await Booking.findOne({
     item,
-    status: { $in: ['pending', 'confirmed'] },
+    status: { $in: ['pending', 'confirmed', 'cancelled'] },
     startDate: { $lte: parsedEndDate },
     endDate: { $gte: parsedStartDate }
   });
